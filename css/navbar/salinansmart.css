@@ -1,0 +1,498 @@
+/* ================================================== */
+/* === STYLE CSS UNTUK PAGE/NAVBAR/SALINANSMART.HTML (SINKRONISASI TEMA) === */
+/* ================================================== */
+
+/* Pengaturan Global & Font (Sticky Footer Setup) */
+html {
+  box-sizing: border-box;
+  overflow-x: hidden;
+  height: 100%;
+}
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  color: #333;
+  overflow-x: hidden;
+
+  /* KUNCI STICKY FOOTER */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex-grow: 1;
+  padding: 20px 0;
+}
+
+body.library-access-page {
+  background-color: #f0f8ff; /* Latar belakang cerah */
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ========================================= */
+/* === HEADER & NAVIGASI (SINKRONISASI) === */
+/* ========================================= */
+.main-header {
+  background-color: #ffffff;
+  padding: 20px 0;
+  box-shadow: 0 4px 10px rgba(0, 80, 150, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.main-header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0d47a1;
+  flex-shrink: 0;
+}
+.logo img {
+  width: 35px;
+  height: auto;
+  margin-right: 10px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.main-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 15px;
+}
+.main-menu a {
+  text-decoration: none;
+  color: #555;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 5px 0;
+  transition: color 0.3s ease;
+  position: relative;
+}
+.main-menu a:hover {
+  color: #0d47a1;
+}
+.main-menu a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #0d47a1;
+  transition: width 0.3s ease-out;
+}
+.main-menu a:hover::after {
+  width: 100%;
+}
+.search-form-visible {
+  display: flex;
+  align-items: center;
+  max-width: 200px;
+  border: 2px solid #0d47a1;
+  border-radius: 25px;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+.search-form-visible:focus-within {
+  box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.2);
+}
+.search-input {
+  padding: 8px 15px;
+  border: none;
+  font-size: 0.9rem;
+  width: 100%;
+  outline: none;
+  box-sizing: border-box;
+}
+.search-input::placeholder {
+  color: #999;
+}
+.search-submit-btn {
+  background-color: transparent;
+  border: none;
+  padding: 8px 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+.search-submit-btn:hover {
+  background-color: #e3f2fd;
+}
+.search-submit-btn img {
+  width: 20px;
+  height: 20px;
+  opacity: 0.8;
+}
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 1001;
+  position: relative;
+}
+.hamburger-line {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: #0d47a1;
+  margin: 5px 0;
+  transition: all 0.3s ease-in-out;
+}
+.nav-toggle.active .hamburger-line:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.nav-toggle.active .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle.active .hamburger-line:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+.nav-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  z-index: 998;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+.nav-overlay.active {
+  display: block;
+  opacity: 1;
+  background: transparent;
+}
+
+/* ========================================= */
+/* === KONTEN AKSES LIBRARY SPESIFIK === */
+/* ========================================= */
+
+.access-container {
+  max-width: 900px;
+  padding-top: 50px;
+  padding-bottom: 50px;
+  text-align: center;
+}
+
+.page-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #0d47a1;
+  margin-bottom: 10px;
+  margin-top: 0;
+}
+
+.page-intro {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 50px;
+}
+
+/* Wrapper Grid 3 Kolom */
+.access-grid-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  justify-content: center;
+}
+
+/* Kartu Akses */
+.access-card {
+  text-decoration: none;
+  color: #333;
+  background-color: #ffffff;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.access-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Frame Ikon (Mengikuti tema SMART-Teachers) */
+.card-icon-frame {
+  width: 80%;
+  max-width: 150px;
+  aspect-ratio: 1 / 1;
+  /* Dihilangkan border agar ikon lebih dominan */
+  border: 5px solid #0d47a1;
+  border-radius: 50%;
+  box-sizing: border-box;
+  padding: 5px;
+  margin: 0 auto 15px auto;
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-icon-bg {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.card-icon-bg img {
+  width: 65%;
+  height: auto;
+  object-fit: contain;
+}
+
+.access-card h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-top: 5px;
+  color: #0d47a1;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Pewarnaan Latar Belakang Ikon (Placeholder) */
+#card-elib .card-icon-bg {
+  background-color: #ffcdd2; /* Merah Muda - Tema Buku */
+}
+#card-budi .card-icon-bg {
+  background-color: #c5cae9; /* Ungu Muda - Tema BUDI/Digital */
+}
+#card-literacy .card-icon-bg {
+  background-color: #e3f2fd; /* Biru Muda - Tema Cloud/Literasi */
+}
+
+/* ================================================== */
+/* === FOOTER (SINKRONISASI) === */
+/* ================================================== */
+
+.main-footer {
+  padding: 25px 0;
+  background-color: #e0f7fa;
+  color: #555;
+  font-size: 0.9rem;
+  border-top: 1px solid #ccecf2;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.footer-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 0;
+}
+
+.footer-social {
+  text-align: left;
+}
+
+.footer-social h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #555;
+  margin-top: 0;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.footer-logo {
+  width: 55px;
+  height: auto;
+  margin-right: 10px;
+  margin-bottom: 5px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 20px;
+  padding-left: 65px;
+  margin-top: -30px;
+}
+.social-icons a {
+  color: #337ab7;
+  font-size: 1.3rem;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #1565c0;
+}
+.social-icons a i {
+  display: block;
+}
+
+.footer-copyright {
+  text-align: right;
+}
+
+.footer-copyright p {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ========================================= */
+/* === RESPONSIF (SINKRONISASI AKHIR) === */
+/* ========================================= */
+
+/* Aturan untuk layar sedang (Tablet) */
+@media (max-width: 768px) {
+  /* --- NAVIGASI RESPONSIVE (SINKRON) --- */
+  .nav-toggle {
+    display: block;
+  }
+  .main-header .container {
+    flex-wrap: nowrap;
+  }
+  .main-nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    max-width: 300px;
+    height: 100vh;
+    background-color: #ffffff;
+    z-index: 1000;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 80px 30px 30px;
+    gap: 25px;
+    transition: right 0.3s ease-in-out;
+    overflow: auto;
+  }
+  .main-nav.active {
+    right: 0;
+  }
+  .main-menu {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 0;
+    padding: 0;
+  }
+  .main-menu a {
+    font-size: 0.9rem;
+  }
+  .search-form-visible {
+    order: 2;
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+  }
+  .logo span {
+    display: inline-block;
+  }
+
+  /* --- KONTEN RESPONSIVE --- */
+  .access-container {
+    padding-top: 10px;
+    padding-bottom: 30px;
+  }
+  .page-title {
+    font-size: 2rem;
+  }
+  .access-grid-wrapper {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .access-card {
+    max-width: 350px;
+    margin: 0 auto;
+  }
+
+  /* --- FOOTER RESPONSIVE (SINKRON) --- */
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 0;
+  }
+  .footer-social,
+  .footer-copyright {
+    width: 100%;
+    text-align: center;
+  }
+  .footer-social h3 {
+    justify-content: center;
+    align-items: center;
+  }
+  .social-icons {
+    padding-left: 0;
+    margin-top: 10px;
+    justify-content: center;
+  }
+}
+
+/* Aturan untuk layar kecil (Mobile) */
+@media (max-width: 480px) {
+  /* --- NAVIGASI RESPONSIVE --- */
+  .logo span {
+    display: none;
+  }
+
+  /* --- KONTEN RESPONSIVE --- */
+  .page-title {
+    font-size: 1.8rem;
+  }
+  .access-card h3 {
+    font-size: 1rem;
+  }
+
+  /* --- FOOTER RESPONSIVE --- */
+  .footer-logo {
+    width: 45px;
+  }
+  .footer-social h3 {
+    font-size: 1rem;
+  }
+}

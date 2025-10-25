@@ -1,0 +1,311 @@
+/* ========================================= */
+/* === QUR'ANA PAGE GENERAL STYLES === */
+/* ========================================= */
+
+/* ========================================= */
+/* === GAYA UNTUK TOMBOL KEMBALI === */
+/* ========================================= */
+
+.back-link {
+  /* Atur di luar content-main agar posisinya fleksibel */
+  max-width: 1200px;
+  margin: 0 auto 25px auto;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: #0d47a1; /* Biru tema utama */
+  font-weight: 700;
+  padding: 10px 0;
+  transition: color 0.3s;
+}
+
+.back-link:hover {
+  color: #0a3a83;
+}
+
+.back-link i {
+  margin-right: 8px;
+}
+
+/* Jika Anda ingin tombol kembali mengikuti padding container-nya: */
+.content-main > .back-link {
+  display: block; /* Agar menempati lebar */
+  padding-left: 10px; /* Sesuaikan dengan padding container jika ada */
+}
+
+/* ... (Gaya CSS lainnya yang sudah ada) ... */
+.content-main {
+  /* Background putih default dari body atau dashboard.css, tidak perlu diubah di sini */
+  background-color: #ffffff;
+  padding-top: 40px;
+  padding-bottom: 60px;
+}
+
+/* Header Section (Tampilan Judul & Deskripsi) */
+.qurana-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.page-title {
+  /* Mengikuti gaya .section-title di dashboard */
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #6d4c41; /* Warna coklat tema dashboard */
+  margin-top: 0;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.page-description {
+  font-size: 1.1rem;
+  color: #555; /* Warna teks gelap */
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+  padding-bottom: 0;
+}
+
+.highlight {
+  font-weight: 700;
+  color: #0d47a1; /* Biru tema utama */
+}
+
+/* ========================================= */
+/* === Grid Materi Tilawati (Kartu Video) === */
+/* ========================================= */
+
+.tilawati-materials {
+  padding-top: 0;
+}
+
+.video-grid-wrapper {
+  max-width: 1200px; /* Lebar lebih besar untuk menampung lebih banyak kartu */
+  margin: 0 auto;
+  padding: 0 10px;
+}
+
+.video-grid {
+  display: grid;
+  /* 4 kolom untuk desktop agar lebih banyak video terlihat */
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  justify-items: center;
+}
+
+/* Card Tilawati */
+.tilawati-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  color: #333;
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  max-width: 280px; /* Sedikit lebih kecil agar 4 kolom pas */
+}
+
+.tilawati-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.tilawati-icon {
+  width: 100%;
+  aspect-ratio: 1.5 / 1; /* Aspect ratio yang lebih lebar seperti video */
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+  padding: 15px;
+  box-sizing: border-box;
+  background-color: #e4f5e9; /* Warna hijau muda tema Qur'ana */
+  position: relative;
+  cursor: pointer;
+  overflow: hidden; /* Penting untuk iframe */
+}
+
+.tilawati-icon img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  transition: opacity 0.3s;
+}
+
+.tilawati-icon iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.tilawati-icon.active img,
+.tilawati-icon.active .play-icon,
+.tilawati-icon.active .video-placeholder-text {
+  display: none; /* Sembunyikan ikon dan teks saat video aktif */
+}
+
+.tilawati-card h4 {
+  font-size: 1rem;
+  font-weight: 800;
+  margin: 0;
+  color: #555;
+  text-transform: uppercase;
+}
+
+/* Gaya Ikon Play */
+.play-icon {
+  position: absolute;
+  font-size: 2.5rem;
+  color: #0d47a1; /* Biru tema utama */
+  opacity: 0.8;
+  transition: transform 0.2s, opacity 0.2s;
+  z-index: 10;
+}
+
+.tilawati-icon:hover .play-icon {
+  transform: scale(1.1);
+  opacity: 1;
+}
+
+/* Gaya Teks Placeholder Video */
+.video-placeholder-text {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  font-size: 0.7rem;
+  color: #0d47a1;
+  font-weight: 700;
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 2px 5px;
+  border-radius: 5px;
+  z-index: 10;
+}
+
+/* ========================================= */
+/* === TOGGLE DROPDOWN (Extra Cards) === */
+/* ========================================= */
+
+.toggle-button-wrapper {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.expand-btn {
+  background-color: #0d47a1; /* Warna biru tema utama */
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.expand-btn:hover {
+  background-color: #0a3a83; /* Sedikit lebih gelap saat hover */
+}
+
+.expand-btn i {
+  margin-left: 10px;
+  transition: transform 0.3s ease;
+}
+
+.expand-btn.active i {
+  transform: rotate(180deg);
+}
+
+/* Container untuk Kartu Tambahan */
+.extra-cards-container {
+  /* Atur default tersembunyi dengan transisi */
+  display: grid; /* Penting untuk menjaga grid */
+  grid-template-rows: 0fr; /* Awalnya 0 tinggi */
+  overflow: hidden;
+  transition: grid-template-rows 0.7s ease-in-out, opacity 0.5s ease-in-out;
+  opacity: 0;
+}
+
+.extra-cards-container.active {
+  grid-template-rows: 1fr; /* Membuka ke tinggi penuh */
+  opacity: 1;
+  margin-top: 25px; /* Tambahkan margin setelah terbuka */
+}
+
+/* Penting: Pastikan kartu-kartu di dalam .extra-cards-container di-layout dengan benar */
+.extra-cards-container .tilawati-card {
+  /* Mungkin perlu mengatur ulang display agar transisi row bekerja */
+  visibility: hidden;
+  height: 0;
+  padding: 0 20px;
+  margin-bottom: 0;
+  opacity: 0;
+  transition: visibility 0s 0.7s, height 0s 0.7s, padding 0s 0.7s,
+    margin-bottom 0s 0.7s, opacity 0.5s;
+}
+
+.extra-cards-container.active .tilawati-card {
+  visibility: visible;
+  height: auto;
+  padding: 20px;
+  margin-bottom: 25px;
+  opacity: 1;
+  /* Reset transisi untuk muncul bertahap, mulai setelah transisi container selesai */
+  transition: transform 0.3s ease, box-shadow 0.3s ease,
+    opacity 0.5s ease-in-out 0.7s;
+}
+
+/* ========================================= */
+/* === Penyesuaian Responsif === */
+/* ========================================= */
+
+@media (max-width: 1024px) {
+  .video-grid {
+    /* 3 kolom untuk tablet besar */
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .video-grid {
+    /* 2 kolom untuk tablet kecil/hp landscape */
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .page-title {
+    font-size: 1.6rem;
+  }
+  .tilawati-card {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-grid {
+    /* 1 kolom untuk mobile */
+    grid-template-columns: 1fr;
+  }
+  .page-title {
+    font-size: 1.4rem;
+  }
+  .tilawati-icon img {
+    height: 50px;
+  }
+  .tilawati-card h4 {
+    font-size: 0.9rem;
+  }
+  .expand-btn {
+    font-size: 0.9rem;
+    padding: 10px 20px;
+  }
+}

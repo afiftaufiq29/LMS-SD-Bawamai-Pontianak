@@ -1,0 +1,552 @@
+/* ================================================== */
+/* === STYLE CSS BERSAMA UNTUK HALAMAN GRADE 1-6 (TEMA DOMINAN PUTIH/DASHBOARD) === */
+/* ================================================== */
+
+/* Kunci Sticky Footer: html dan body */
+html {
+  box-sizing: border-box;
+  overflow-x: hidden;
+  height: 100%;
+}
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  color: #333;
+  overflow-x: hidden;
+  padding: 0;
+
+  /* KUNCI STICKY FOOTER */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Kunci Sticky Footer: main harus ada di HTML */
+main {
+  flex-grow: 1;
+  /* KUNCI FIX: Mengubah padding-left/right agar tidak menjorokkan tombol absolute */
+  padding: 20px 0;
+  padding-top: 100px;
+  position: relative;
+}
+
+body.grade-subject-page {
+  background-color: #ffffff;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ========================================= */
+/* === HEADER & NAVIGASI (IDENTIK DENGAN DASHBOARD) === */
+/* ========================================= */
+.main-header {
+  background-color: #ffffff;
+  padding: 20px 0;
+  box-shadow: 0 4px 10px rgba(0, 80, 150, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+/* ... (Header, Logo, Nav, Search, Hamburger styles are omitted for brevity, assume they are correct) ... */
+.main-header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0d47a1;
+  flex-shrink: 0;
+}
+.logo img {
+  width: 35px;
+  height: auto;
+  margin-right: 10px;
+}
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.main-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 15px;
+}
+.main-menu a {
+  text-decoration: none;
+  color: #555;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 5px 0;
+  transition: color 0.3s ease;
+  position: relative;
+}
+.main-menu a:hover {
+  color: #0d47a1;
+}
+.main-menu a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #0d47a1;
+  transition: width 0.3s ease-out;
+}
+.main-menu a:hover::after {
+  width: 100%;
+}
+.search-form-visible {
+  display: flex;
+  align-items: center;
+  max-width: 200px;
+  border: 2px solid #0d47a1;
+  border-radius: 25px;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+.search-form-visible:focus-within {
+  box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.2);
+}
+.search-input {
+  padding: 8px 15px;
+  border: none;
+  font-size: 0.9rem;
+  width: 100%;
+  outline: none;
+  box-sizing: border-box;
+}
+.search-input::placeholder {
+  color: #999;
+}
+.search-submit-btn {
+  background-color: transparent;
+  border: none;
+  padding: 8px 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+.search-submit-btn:hover {
+  background-color: #e3f2fd;
+}
+.search-submit-btn img {
+  width: 20px;
+  height: 20px;
+  opacity: 0.8;
+}
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 1001;
+  position: relative;
+}
+.hamburger-line {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: #0d47a1;
+  margin: 5px 0;
+  transition: all 0.3s ease-in-out;
+}
+.nav-toggle.active .hamburger-line:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.nav-toggle.active .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle.active .hamburger-line:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+.nav-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  z-index: 998;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+.nav-overlay.active {
+  display: block;
+  opacity: 1;
+  background: transparent;
+}
+
+/* ========================================= */
+/* === KONTEN GRADE SPECIFIC === */
+/* ========================================= */
+
+/* Kontainer Utama */
+.grade-content-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  margin-top: 50px;
+}
+
+/* Tombol Accordion (Header Kelas) */
+.accordion-header {
+  background-color: #0d47a1;
+  color: white;
+  cursor: pointer;
+  padding: 15px 20px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 1.8rem;
+  font-weight: 800;
+  border-radius: 10px;
+  margin-top: 15px;
+
+  display: flex;
+  align-items: center;
+  transition: background-color 0.3s ease;
+}
+/* ... (Accordion and subject list styles omitted for brevity, assume they are correct) ... */
+.accordion-header:hover,
+.accordion-header.active {
+  background-color: #1976d2;
+}
+.accordion-header img {
+  width: 40px;
+  margin-right: 15px;
+  background: #ffffff;
+  border-radius: 5px;
+  padding: 5px;
+  filter: invert(15%) sepia(85%) saturate(300%) hue-rotate(200deg)
+    brightness(90%);
+}
+.accordion-header::after {
+  content: "\25BC";
+  font-size: 1rem;
+  color: #fff;
+  margin-left: auto;
+  transition: transform 0.3s ease;
+}
+.accordion-header.active::after {
+  transform: rotate(180deg);
+}
+.accordion-panel {
+  padding: 0 15px;
+  background-color: #f0f8ff;
+  border-radius: 0 0 10px 10px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease-out;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+.subject-list {
+  list-style: none;
+  padding: 20px 0;
+  margin: 0;
+}
+.subject-list li {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed #bbdefb;
+}
+.subject-list li:last-child {
+  border-bottom: none;
+}
+.subject-number {
+  background-color: #ffe0b2;
+  color: #0d47a1;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 8px;
+  margin-right: 15px;
+  min-width: 20px;
+  text-align: center;
+}
+.link-zoom {
+  display: flex;
+  align-items: center;
+  background-color: #0d47a1;
+  color: #ffffff;
+  padding: 15px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.3rem;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.link-zoom:hover {
+  background-color: #1976d2;
+}
+.link-zoom img {
+  width: 30px;
+  margin-right: 15px;
+  filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(360deg)
+    brightness(100%);
+}
+
+/* Tombol Kembali (IDENTIK DENGAN smartstudent.css - POSISI KIRI) */
+.tombol-kembali {
+  /* KUNCI FIX: Tambahkan padding-left main ke properti left */
+  position: absolute;
+  top: 35px;
+  left: 140px; /* main padding 20px, jadi 20px dari tepi kiri layar */
+  transform: none;
+
+  width: fit-content;
+  display: block;
+
+  background-color: #0d47a1;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 10px rgba(13, 71, 161, 0.4);
+  transition: all 0.3s ease;
+  z-index: 200;
+}
+.tombol-kembali:hover {
+  background-color: #1976d2;
+  transform: translateY(-2px);
+}
+
+/* ================================================== */
+/* === FOOTER (IDENTIK DENGAN DASHBOARD) === */
+/* ================================================== */
+
+.main-footer {
+  padding: 25px 0;
+  background-color: #e0f7fa;
+  color: #555;
+  font-size: 0.9rem;
+  border-top: 1px solid #ccecf2;
+  width: 100%;
+  flex-shrink: 0;
+}
+/* ... (Footer styles omitted for brevity, assume they are correct) ... */
+.footer-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 0;
+}
+
+.footer-social {
+  text-align: left;
+}
+
+.footer-social h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #555;
+  margin-top: 0;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.footer-logo {
+  width: 55px;
+  height: auto;
+  margin-right: 10px;
+  margin-bottom: 5px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 20px;
+  padding-left: 65px;
+  margin-top: -30px;
+}
+.social-icons a {
+  color: #337ab7;
+  font-size: 1.3rem;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #1565c0;
+}
+.social-icons a i {
+  display: block;
+}
+
+.footer-copyright {
+  text-align: right;
+}
+
+.footer-copyright p {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ========================================= */
+/* === RESPONSIF (Final Fix) === */
+/* ========================================= */
+
+/* Aturan untuk layar sedang (Tablet) */
+@media (max-width: 768px) {
+  /* --- NAVIGASI RESPONSIVE --- */
+  .nav-toggle {
+    display: block;
+  }
+  .main-header .container {
+    flex-wrap: nowrap;
+  }
+  .main-nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    max-width: 300px;
+    height: 100vh;
+    background-color: #ffffff;
+    z-index: 1000;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 80px 30px 30px;
+    gap: 25px;
+    transition: right 0.3s ease-in-out;
+  }
+  .main-nav.active {
+    right: 0;
+  }
+  .main-menu {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 0;
+    padding: 0;
+  }
+  .search-form-visible {
+    order: 2;
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+  }
+  .logo span {
+    display: inline-block;
+  }
+
+  /* --- KONTEN RESPONSIVE --- */
+  /* KUNCI FIX: Tombol Kembali di Mobile/Tablet (FIXED KE KIRI) */
+  .tombol-kembali {
+    display: block;
+    position: fixed;
+    top: 90px;
+    left: 20px; /* POSISI KIRI */
+    transform: none; /* Hapus transform */
+    z-index: 110;
+    box-shadow: 0 2px 8px rgba(13, 71, 161, 0.6);
+  }
+
+  .grade-content-container {
+    padding: 0 5%;
+    margin-top: 20px;
+  }
+
+  /* --- FOOTER RESPONSIVE --- */
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .footer-social,
+  .footer-copyright {
+    width: 100%;
+    text-align: center;
+  }
+  .footer-social h3 {
+    justify-content: center;
+    align-items: center;
+  }
+  .social-icons {
+    padding-left: 0;
+    margin-top: 10px;
+    justify-content: center;
+  }
+}
+
+/* Aturan untuk layar kecil (Mobile) */
+@media (max-width: 480px) {
+  /* --- NAVIGASI RESPONSIVE --- */
+  .logo span {
+    display: none;
+  }
+
+  /* --- KONTEN RESPONSIVE --- */
+  .tombol-kembali {
+    top: 80px;
+  }
+
+  .accordion-header {
+    font-size: 1.5rem;
+  }
+  .accordion-header img {
+    width: 30px;
+  }
+  .link-zoom {
+    font-size: 1.1rem;
+    padding: 12px 15px;
+  }
+  .link-zoom img {
+    width: 25px;
+  }
+  .subject-list li {
+    font-size: 1rem;
+  }
+  .subject-number {
+    padding: 4px 10px;
+    font-size: 0.9rem;
+  }
+
+  /* --- FOOTER RESPONSIVE --- */
+  .footer-logo {
+    width: 45px;
+  }
+  .footer-social h3 {
+    font-size: 1rem;
+  }
+}
