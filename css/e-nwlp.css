@@ -1,0 +1,165 @@
+/* e-nwlp.css */
+
+/* =========================================
+PAGE STRUCTURE AND HEADER BANNER
+========================================= */
+
+.e-nwlp-page {
+  background-color: #f0f8ff; /* Latar belakang biru muda lembut */
+}
+
+.e-nwlp-main {
+  padding-top: 0;
+}
+
+.header-banner {
+  /* Mengganti latar belakang hijau dari gambar dengan latar biru tua */
+  background-color: #0d47a1;
+  color: #ffffff;
+  padding: 30px 0;
+  text-align: center;
+  width: 100%;
+}
+
+/* Selector untuk pemilih tahun ajaran */
+.year-selector-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+  gap: 15px;
+}
+
+.selector-label {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.year-dropdown {
+  padding: 8px 15px;
+  border-radius: 8px;
+  border: 1px solid #ccecf2;
+  background-color: #ffffff;
+  font-size: 1rem;
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+  color: #0d47a1;
+  cursor: pointer;
+}
+
+.academic-year-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.section-subtitle {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #0d47a1;
+  text-align: left;
+  margin-top: 40px;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #e3f2fd;
+  padding-bottom: 5px;
+}
+
+/* =========================================
+CALENDAR GRID STYLES
+========================================= */
+
+.calendar-grid-container {
+  padding-bottom: 50px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+}
+
+.month-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px 10px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #333;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.month-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.calendar-icon {
+  /* Catatan: Icon Kalender harus berada di path: ../assets/placeholder/calendar_icon.png */
+  width: 80px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.month-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0d47a1;
+  margin-top: 5px;
+}
+
+.add-icon {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  font-size: 1.6rem;
+  /* Warna yang kontras dengan Biru/Putih, seperti oranye/merah */
+  color: #ff6347;
+  transition: transform 0.3s;
+}
+
+.month-card:hover .add-icon {
+  transform: scale(1.1);
+}
+
+/* =========================================
+RESPONSIVE ADJUSTMENTS
+========================================= */
+
+@media (max-width: 768px) {
+  .academic-year-title {
+    font-size: 1.8rem;
+  }
+  .section-subtitle {
+    font-size: 1.5rem;
+  }
+  .calendar-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .calendar-icon {
+    width: 60px;
+  }
+  .year-selector-wrapper {
+    margin-bottom: 10px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar-grid {
+    grid-template-columns: 1fr; /* Satu kolom di HP kecil */
+  }
+  .academic-year-title {
+    font-size: 1.5rem;
+  }
+  .year-dropdown {
+    width: 60%;
+  }
+}

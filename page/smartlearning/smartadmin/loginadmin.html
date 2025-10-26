@@ -1,0 +1,96 @@
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Admin Login - SD Bawamai Pontianak</title>
+        
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        
+        <link rel="stylesheet" href="/dashboard.css"> 
+        <link rel="stylesheet" href="/css/loginadmin.css"> 
+        
+        <link rel="icon" type="image/png" href="/assets/logo/1.png">
+    </head>
+    <body class="login-page">
+
+        <div class="nav-overlay"></div>
+
+        <header class="main-header">
+            <div class="container header-flex">
+              <div class="logo">
+                <img src="/assets/logo/1.png" alt="Logo SD Bawamai Pontianak" class="logo-img">
+                <span class="logo-text">SD Bawamai Pontianak</span>
+              </div>
+          
+              <!-- Tombol hamburger untuk HP -->
+              <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+              </div>
+          
+              <!-- Navigasi utama -->
+              <nav class="main-nav" id="mainNav">
+                <ul class="main-menu">
+                  <li><a href="/index.html">Beranda</a></li>
+                </ul>
+              </nav>
+            </div>
+          </header>
+          
+        
+        <main class="container content-main">
+            <section class="login-container">
+                <div class="login-card">
+                    <h2 class="login-title">LOGIN ADMINISTRATOR</h2>
+                    <div class="login-logo">
+                        <img src="/assets/logo/1.png" alt="Logo Admin">
+                    </div>
+                    <form action="#" method="post" class="login-form">
+                        <div class="input-group">
+                            <label for="username"><i class="fas fa-user"></i> Username</label>
+                            <input type="text" id="username" name="username" placeholder="Masukkan Username" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="password"><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" id="password" name="password" placeholder="Masukkan Password" required>
+                        </div>
+                        <button type="submit" class="login-button">
+                            Login <i class="fas fa-sign-in-alt"></i>
+                        </button>
+                    </form>
+                    <p class="login-footer-text">Hubungi IT Support jika ada masalah login.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="main-footer">
+            <div class="container footer-content">
+                
+                <div class="footer-social">
+                    <h3><img src="/assets/logo/1.png" alt="Logo Sekolah" class="footer-logo"> Media Sosial SD Bawamai Pontianak</h3>
+                    <div class="social-icons">
+                        <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.youtube.com/channel/UCSogJssy9q1QItvfHS19ptA/videos" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-copyright">
+                    <p>Copyright @ 2025 SD Bawamai Pontianak All Right Reserved</p>
+                </div>
+            
+            </div>
+        </footer>
+        <script src="/script.js"></script> 
+        <script>
+            const hamburger = document.getElementById('hamburger');
+            const nav = document.getElementById('mainNav');
+          
+            hamburger.addEventListener('click', () => {
+              nav.classList.toggle('show');
+            });
+          </script>
+          
+        </body>
+    </html>

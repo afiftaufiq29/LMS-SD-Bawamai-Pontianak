@@ -1,0 +1,151 @@
+/* khot.css */
+
+/* =========================================
+KHOT PAGE BASE STYLES
+========================================= */
+
+/* Menggunakan kelas 'khot-page' di body */
+.khot-page .page-title {
+  color: #0d47a1; /* Biru Tua Konsisten dengan tema LMS */
+  text-align: center;
+  font-weight: 800;
+}
+
+.khot-page .page-description {
+  color: #444;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* =========================================
+PERBAIKAN TOMBOL KEMBALI (back-link-button)
+========================================= */
+
+.back-link-button {
+  display: inline-flex;
+  align-items: center;
+  background-color: #0d47a1; /* Warna Biru Tua */
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 16px; /* Border radius modern */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, transform 0.2s ease,
+    box-shadow 0.3s ease;
+  margin-bottom: 20px;
+  margin-top: 25px;
+}
+
+.back-link-button:hover {
+  background-color: #1565c0; /* Biru sedikit lebih terang saat hover */
+  transform: translateY(-1px);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.back-link-button i {
+  margin-right: 8px;
+  font-size: 0.9rem;
+}
+
+/* =========================================
+VIDEO CARD STYLES (Penyesuaian untuk Khot)
+========================================= */
+
+.khot-materials {
+  padding: 30px 0;
+}
+
+.video-grid-wrapper {
+  margin-top: 20px;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+/* Style untuk card Khot */
+.khot-card {
+  background-color: #fffde7; /* Krem Sangat Muda */
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.khot-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.video-embed-wrapper-grid {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  background-color: #ffe0b2; /* Warna latar Khot dari dashboard */
+  cursor: pointer;
+}
+
+.video-embed-wrapper-grid iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.khot-card h4 {
+  padding: 15px;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #4e342e; /* Coklat Tua */
+  text-align: center;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Styling untuk tombol toggle */
+.toggle-button-wrapper {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.expand-btn {
+  background-color: #0d47a1;
+  color: #ffffff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.expand-btn:hover {
+  background-color: #1565c0; /* Diubah agar hover terlihat */
+  transform: translateY(-2px);
+}
+
+.expand-btn i {
+  margin-left: 10px;
+  transition: transform 0.3s;
+}
+
+/* Mengubah layout grid di layar kecil */
+@media (max-width: 480px) {
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+  .back-link-button {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+}

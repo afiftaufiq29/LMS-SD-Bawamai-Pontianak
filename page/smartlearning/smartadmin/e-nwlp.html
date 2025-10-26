@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-NWLP (Kalender Akademik) - LMS SD Bawamai Pontianak</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="/dashboard.css"> 
+    <link rel="stylesheet" href="/css/e-nwlp.css"> 
+    
+    <link rel="icon" type="image/png" href="/assets/logo/1.png">
+</head>
+<body class="e-nwlp-page">
+
+    <div class="nav-overlay"></div>
+
+    <header class="main-header">
+        <div class="container header-flex">
+            <div class="logo">
+                <img src="/assets/logo/1.png" alt="Logo SD Bawamai Pontianak" class="logo-img">
+                <span class="logo-text">SD Bawamai Pontianak</span>
+            </div>
+            
+            <button class="nav-toggle" aria-label="Buka menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+            
+            <nav class="main-nav">
+                <ul class="main-menu">
+                    <li><a href="/index.html">Beranda</a></li>
+                    <li><a href="/page/navbar/tujuhkebiasaan.html">7 Kebiasaan Anak Indonesia Hebat</a></li>
+                    <li><a href="/page/navbar/bilingualLiterasi/bilingual.html">Bilingual Literasi</a></li>
+                    <li><a href="/page/navbar/salinansmart.html">Salinan Smart Library</a></li>
+                </ul>
+                
+                <form id="search-form" class="search-form-visible" action="#" method="get">
+                    <input type="search" name="q" placeholder="Cari di LMS..." class="search-input">
+                    <button type="submit" class="search-submit-btn">
+                        <img src="/assets/logo/search.png" alt="Cari">
+                    </button>
+                </form>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="content-main e-nwlp-main">
+        <div class="header-banner">
+            <div class="year-selector-wrapper container">
+                <label for="academic-year" class="selector-label">Tahun Ajaran:</label>
+                <select id="academic-year" class="year-dropdown">
+                    <option value="2025-2026" selected>2025–2026 (Saat Ini)</option>
+                    <option value="2024-2025">2024–2025</option>
+                    <option value="2023-2024">2023–2024</option>
+                    <option value="2022-2023">2022–2023</option>
+                </select>
+            </div>
+            <h1 class="academic-year-title">KALENDER AKADEMIK</h1>
+        </div>
+        
+        <div class="container calendar-grid-container">
+            <h2 class="section-subtitle">Semester Ganjil</h2>
+            <div class="calendar-grid">
+                
+                <a href="#" class="month-card">
+                    <img src="/assets/dashboard/e-raport/calender.png" alt="Kalender Juli" class="calendar-icon">
+                    <span class="month-name">Juli 2025</span>
+                </a>
+
+                <a href="#" class="month-card">
+                    <img src="/assets/dashboard/e-raport/calender.png" alt="Kalender Agustus" class="calendar-icon">
+                    <span class="month-name">Agustus 2025</span>
+                </a>
+
+                <a href="#" class="month-card">
+                    <img src="/assets/dashboard/e-raport/calender.png" alt="Kalender September" class="calendar-icon">
+                    <span class="month-name">September 2025</span>
+                </a>
+
+                <a href="#" class="month-card">
+                    <img src="/assets/dashboard/e-raport/calender.png" alt="Kalender Oktober" class="calendar-icon">
+                    <span class="month-name">Oktober 2025</span>
+                </a>
+
+                <a href="#" class="month-card">
+                    <img src="/assets/dashboard/e-raport/calender.png" alt="Kalender November" class="calendar-icon">
+                    <span class="month-name">November 2025</span>
+                </a>
+
+                <a href="#" class="month-card">
+                    <img src="/assets/dashboard/e-raport/calender.png" alt="Kalender Desember" class="calendar-icon">
+                    <span class="month-name">Desember 2025</span>
+                </a>
+            </div>
+
+            <h2 class="section-subtitle">Semester Genap</h2>
+            <div class="calendar-grid">
+                <a href="#" class="month-card">
+                    <img src="/assets/dashboard/e-raport/calender.png" alt="Kalender Januari" class="calendar-icon">
+                    <span class="month-name">Januari 2026</span>
+                </a>
+                
+                <a href="#" class="month-card">
+                    <img src="/assets/dashboard/e-raport/calender.png" alt="Kalender Februari" class="calendar-icon">
+                    <span class="month-name">Februari 2026</span>
+                </a>
+                
+                <a href="#" class="month-card">
+                    <img src="/assets/dashboard/e-raport/calender.png" alt="Kalender Maret" class="calendar-icon">
+                    <span class="month-name">Maret 2026</span>
+                </a>
+
+                <a href="#" class="month-card">
+                    <img src="/assets/dashboard/e-raport/calender.png" alt="Kalender April" class="calendar-icon">
+                    <span class="month-name">April 2026</span>
+                </a>
+                
+                <a href="#" class="month-card">
+                    <img src="/assets/dashboard/e-raport/calender.png" alt="Kalender Mei" class="calendar-icon">
+                    <span class="month-name">Mei 2026</span>
+                </a>
+                
+                <a href="#" class="month-card">
+                    <img src="/assets/dashboard/e-raport/calender.png" alt="Kalender Juni" class="calendar-icon">
+                    <span class="month-name">Juni 2026</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            
+            <div class="footer-social">
+                <h3><img src="/assets/logo/1.png" alt="Logo Sekolah" class="footer-logo"> Media Sosial SD Bawamai Pontianak</h3>
+                <div class="social-icons">
+                    <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.youtube.com/channel/UCSogJssy9q1QItvfHS19ptA/videos" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-copyright">
+                <p>Copyright @ 2025 SD Bawamai Pontianak All Right Reserved</p>
+            </div>
+        
+        </div>
+    </footer>
+    <script src="/script.js"></script> 
+</body>
+</html>
